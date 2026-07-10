@@ -1,0 +1,82 @@
+# 新加坡四天三夜 — 全域設計規範
+# 視覺參考：F1 Singapore Grand Prix 2026 官網（設計風格參考/ 三張截圖）
+
+meta:
+  name: "Singapore Night Race"
+  tone: [動感, 霓虹夜賽, 熱烈]
+  keywords: [speed, night-circuit, neon-glow, gradient, italic-display]
+
+colors:
+  primary:
+    night-navy: "#0A1330"      # 全站背景底色
+    royal-blue: "#1E3FA8"      # 導覽列/面板漸層起點
+    deep-blue: "#0D1F5C"       # 面板漸層終點
+  secondary:
+    f1-red: "#E10600"          # 品牌紅：logo、倒數卡片
+    dark-red: "#8B0304"        # 紅色漸層深端
+  accent:
+    neon-orange: "#FF7A1A"     # CTA、標籤、外框光暈
+    amber: "#FFB25E"           # 橘色漸層亮端
+    violet-glow: "#7B4FD8"     # 紫色光斑點綴
+  neutral:
+    white: "#FFFFFF"
+    text-muted: "#B8C2E0"      # 深底上的次要文字
+
+gradients:
+  page-bg: "linear-gradient(180deg, #07358D 0%, #0A123A 45%, #03040A 100%)"  # 頁面背景，上藍下黑
+  cta: "linear-gradient(180deg, #FF7A1A 0%, #E10600 100%)"
+  panel: "linear-gradient(90deg, #1E3FA8 0%, #0D1F5C 60%, #0A1330 100%)"
+  heading-text: "linear-gradient(180deg, #FFD9A8 0%, #FF7A1A 100%)"  # 大標題漸層填色
+  ambient: "radial 橘/紫光暈疊加於深藍背景，模擬夜間賽道燈光"
+
+typography:
+  font-family:
+    display: "'Montserrat', 'Inter', sans-serif"  # 英文展示字型 Montserrat Extra Bold (800)
+    body: "'Inter', 'Noto Sans TC', sans-serif"  # 中文字型 Inter（Inter 無 CJK 字符，中文字自動回退 Noto Sans TC）
+  h2-text-shadow: "0 0 10.8px #ff7505, 0 1px 20.7px #ff7505"
+  hero-dates: { font: "'Geist Pixel', 'Inter', monospace", size: 18px, weight: 400, case: uppercase, letter-spacing: 0.12em }  # 日期行用像素字型
+  italic-policy: "全站僅 .day-num（日期編號）使用 font-style: italic，其餘一律正體"
+  scale:
+    h1-hero:   { font: "'Noto Serif TC', serif", size: "clamp(52px, 8.5vw, 104px)", weight: 900, color: 純白（無漸層無光暈）, line-height: 1.1 }  # 海報式左對齊、兩行斷行
+    hero-bigmark: { font: display italic, size: "clamp(160px, 24vw, 300px)", style: "描邊字 stroke rgba(255,255,255,.09)、透明填色", content: "SG26 背景紋理層" }
+    h2-section:{ size: 32px, weight: 700, case: uppercase, color: white }
+    h3-card:   { size: 22px, weight: 600, color: white, line-height: 1.35 }
+    countdown: { size: 36px, weight: 700, color: white, background: f1-red 圓角卡片 }
+    body:      { size: 16px, weight: 400, color: white, line-height: 1.6 }
+    label:     { size: 14px, weight: 600, case: uppercase, color: neon-orange }  # 日期、小標籤
+    button:    { size: 18px, weight: 700, case: uppercase, letter-spacing: 0.05em }
+
+spacing:
+  base-unit: 4px  # 所有間距（padding / margin / gap）一律為 4 的倍數，非倍數值取最接近的 4 倍數（同距時進位）
+
+components:
+  button-primary:
+    background: gradients.cta
+    text: white
+    radius: 8px
+    glow: "0 0 12px rgba(255,122,26,.6)"   # 橘色外光暈
+  card:
+    background: "rgba(13,31,92,.55)"
+    radius: 16px
+    image-radius: 16px
+    backdrop: blur
+  countdown-card:
+    radius: 22px
+    background: "linear-gradient(180deg, #281844 0%, #391937 40%, #551B2B 70%, #8C2923 85%, #C93717 100%)"  # 亮色集中最後 15%
+    border: "1px 漸層邊框 linear-gradient(180deg, #684F6A 0%, #A4534E 55%, #DB5D44 100%)（主要光源）"
+    shadow: "0 4px 28px rgba(219,93,68,.5), 0 0 12px rgba(255,122,26,.6), inset 0 0 16px rgba(219,93,68,.2)"
+  navbar:
+    style: liquid-glass
+    background: "linear-gradient(180deg, rgba(13,38,120,.55), rgba(8,24,80,.45) 30%, rgba(4,12,45,.38) 65%, rgba(255,255,255,.05))"  # 深藍玻璃
+    backdrop-filter: "blur(22px) saturate(170%)"
+    border: "1px solid rgba(255,255,255,.2)"
+    highlight: "上緣內光 + 左上液態高光（blur 6px）"
+    glow: "底緣橘色光暈（inset + 下方投影）"
+    radius: 24px            # 膠囊形浮動導覽列
+    height: 88px
+
+effects:
+  liquid-blobs: "Hero 與 Footer 共用：電光藍 #0361FF ＋ 深紅 #E20000 光斑（blur 90px、mix-blend-mode: screen），以 liquidA/liquidB keyframes 緩慢漂移變形（20–32s），交疊處透出紫色"
+  glow: 關鍵元素（CTA、箭頭、卡片框）帶霓虹光暈
+  motion: 箭頭符號與漸層光暈營造速度感；hover 時光暈增強（斜體僅限 day-num）
+  background: 深藍底 + 橘紫 ambient 光斑 + 城市夜景剪影

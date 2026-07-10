@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新加坡 F1 四天三夜行程筆記</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6F0E4;
+    --paper:#FBF7EF;
+    --ink:#2B241D;
+    --ink-soft:#5A5044;
+    --vermilion:#A8412A;
+    --vermilion-deep:#7C2E1D;
+    --gold:#B8935A;
+    --line:#DED2BA;
+    --sage:#5F6E52;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Noto Sans TC', sans-serif;
+    line-height:1.75;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px 100px;}
+
+  /* header */
+  .cover{
+    padding:90px 24px 70px;
+    text-align:center;
+    background:
+      radial-gradient(ellipse at top, rgba(168,65,42,0.06), transparent 60%),
+      var(--cream);
+    border-bottom:1px solid var(--line);
+  }
+  .cover .eyebrow{
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    letter-spacing:0.12em;
+    color:var(--vermilion);
+    font-size:15px;
+    text-transform:uppercase;
+  }
+  .cover h1{
+    font-family:'Noto Serif TC', serif;
+    font-weight:700;
+    font-size:44px;
+    margin:14px 0 10px;
+    color:var(--ink);
+  }
+  .cover .dates{
+    font-family:'EB Garamond', serif;
+    font-size:20px;
+    color:var(--ink-soft);
+    letter-spacing:0.04em;
+  }
+  .principles{
+    max-width:640px;
+    margin:40px auto 0;
+    text-align:left;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:26px 32px;
+  }
+  .principles h3{
+    font-family:'Noto Serif TC', serif;
+    font-size:16px;
+    margin:0 0 10px;
+    color:var(--vermilion-deep);
+    letter-spacing:0.06em;
+  }
+  .principles ul{margin:0;padding-left:20px;color:var(--ink-soft);font-size:15px;}
+  .principles li{margin-bottom:4px;}
+  .keep-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .chip{
+    font-family:'EB Garamond', serif;
+    font-size:14px;
+    padding:4px 12px;
+    border:1px solid var(--gold);
+    border-radius:99px;
+    color:var(--vermilion-deep);
+    background:rgba(184,147,90,0.08);
+  }
+
+  /* day section */
+  .day{padding-top:70px;}
+  .day-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    border-bottom:2px solid var(--vermilion);
+    padding-bottom:14px;
+    margin-bottom:8px;
+  }
+  .day-num{
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    font-size:52px;
+    color:var(--vermilion);
+    line-height:1;
+  }
+  .day-title{flex:1;}
+  .day-title .date{
+    font-family:'EB Garamond', serif;
+    font-size:16px;
+    color:var(--ink-soft);
+  }
+  .day-title h2{
+    font-family:'Noto Serif TC', serif;
+    font-size:24px;
+    margin:2px 0 0;
+    font-weight:600;
+  }
+  .day-route{
+    font-family:'EB Garamond', serif;
+    font-size:15px;
+    color:var(--ink-soft);
+    margin:14px 0 36px;
+    padding-left:2px;
+  }
+
+  /* stop card */
+  .stop{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:0;
+    margin-bottom:46px;
+  }
+  .stop-photo{
+    width:100%;
+    border-radius:4px;
+    overflow:hidden;
+    background:#e9e1cf;
+    position:relative;
+  }
+  .stop-photo img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+    aspect-ratio:16/9.5;
+  }
+  .stop-photo .cap{
+    position:absolute;
+    left:0;right:0;bottom:0;
+    padding:10px 16px;
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    font-size:13px;
+    color:#fff;
+    background:linear-gradient(transparent, rgba(0,0,0,0.55));
+  }
+  .stop-body{
+    padding:20px 4px 0;
+  }
+  .stop-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:10px;
+  }
+  .stop-title{
+    font-family:'Noto Serif TC', serif;
+    font-size:21px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .duration{
+    font-family:'EB Garamond', serif;
+    font-size:14px;
+    color:var(--vermilion-deep);
+    background:rgba(168,65,42,0.08);
+    border:1px solid rgba(168,65,42,0.25);
+    padding:3px 12px;
+    border-radius:99px;
+    white-space:nowrap;
+  }
+  .stop-body ul{
+    margin:0 0 10px;
+    padding-left:20px;
+  }
+  .stop-body li{margin-bottom:3px;}
+  .note{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    border-left:2px solid var(--gold);
+    padding:6px 0 6px 14px;
+    margin-top:10px;
+  }
+  .note b{color:var(--vermilion-deep);font-weight:600;}
+  .transit{
+    font-family:'EB Garamond', serif;
+    font-size:14.5px;
+    color:var(--sage);
+    margin:0 0 30px;
+    padding:10px 16px;
+    background:rgba(95,110,82,0.07);
+    border-radius:4px;
+    display:inline-block;
+  }
+
+  /* f1 marker */
+  .f1{
+    margin:0 0 46px;
+    padding:22px 24px;
+    background:var(--vermilion-deep);
+    color:#F6EFE2;
+    border-radius:4px;
+  }
+  .f1 .stop-title{color:#F6EFE2;font-size:20px;}
+  .f1 .duration{background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.3);color:#F6EFE2;}
+  .f1 ul{margin:10px 0 0;padding-left:20px;}
+  .f1 li{margin-bottom:3px;}
+
+  /* adjustment table */
+  .table-wrap{margin-top:70px;}
+  h2.section-title{
+    font-family:'Noto Serif TC', serif;
+    font-size:26px;
+    border-bottom:2px solid var(--vermilion);
+    padding-bottom:12px;
+    margin-bottom:22px;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14.5px;
+    background:var(--paper);
+  }
+  th,td{
+    border:1px solid var(--line);
+    padding:10px 14px;
+    text-align:left;
+  }
+  th{
+    font-family:'Noto Serif TC', serif;
+    background:rgba(168,65,42,0.08);
+    color:var(--vermilion-deep);
+  }
+
+  /* final logic */
+  .logic-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+    margin-top:22px;
+  }
+  .logic-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-left:4px solid var(--vermilion);
+    border-radius:4px;
+    padding:18px 20px;
+  }
+  .logic-card .d{
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    color:var(--vermilion);
+    font-size:15px;
+  }
+  .logic-card p{margin:6px 0 0;font-size:15px;}
+
+  footer{
+    text-align:center;
+    margin-top:80px;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    color:var(--ink-soft);
+    font-size:14px;
+  }
+
+  @media(min-width:640px){
+    .stop{grid-template-columns: 1.1fr 1fr; gap:26px; align-items:center;}
+    .stop-body{padding-top:0;}
+  }
+  @media(max-width:640px){
+    .cover h1{font-size:32px;}
+    .logic-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="eyebrow">Singapore Grand Prix · Photo Itinerary</div>
+  <h1>新加坡 F1 四天三夜</h1>
+  <div class="dates">2026.10.10（六）— 2026.10.13（二）· Final v5</div>
+
+  <div class="principles">
+    <h3>行程安排原則</h3>
+    <ul>
+      <li>F1 觀賽日避免安排大量購物行程</li>
+      <li>需要購買伴手禮、紀念品的區域，盡量安排在非進場前</li>
+    </ul>
+    <div class="keep-chips">
+      <span class="chip">星耀樟宜</span>
+      <span class="chip">阿拉伯區</span>
+      <span class="chip">牛車水</span>
+      <span class="chip">小印度</span>
+      <span class="chip">國家博物館</span>
+      <span class="chip">綠洲酒店</span>
+      <span class="chip">交織公寓</span>
+      <span class="chip">濱海灣花園</span>
+      <span class="chip">DUCK Tour</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- DAY 1 -->
+  <div class="day">
+    <div class="day-head">
+      <div class="day-num">01</div>
+      <div class="day-title">
+        <div class="date">10/10（六）</div>
+        <h2>星耀樟宜 → 國家博物館 → 阿拉伯區 → F1 排位賽</h2>
+      </div>
+    </div>
+    <div class="day-route">星耀樟宜　→　Summer View Hotel　→　國家博物館　→　阿拉伯區　→　F1 排位賽</div>
+
+    <div class="stop">
+      <div class="stop-photo">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rain_Vortex,_Jewel_Changi_Airport,_2024_(02).jpg?width=1200" alt="星耀樟宜雨漩渦">
+        <div class="cap">星耀樟宜・雨漩渦 Rain Vortex</div>
+      </div>
+      <div class="stop-body">
+        <div class="stop-head">
+          <div class="stop-title">06:00　星耀樟宜</div>
+          <div class="duration">60–90 分鐘</div>
+        </div>
+        <ul>
+          <li>雨漩渦（世界最高室內瀑布）</li>
+          <li>室內森林谷</li>
+          <li>抵達第一站，體力最好，適合拍照</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="transit">🚇 前往 Summer View Hotel 寄放行李・MRT 約 40–45 分鐘（Changi Airport → Expo 轉 Downtown Line → Bugis）</div>
+
+    <div class="stop">
+      <div class="stop-photo">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/National_Museum_of_Singapore_-_Joy_of_Museums_-_External.jpg?width=1200" alt="新加坡國家博物館">
+        <div class="cap">新加坡國家博物館</div>
+      </div>
+      <div class="stop-body">
+        <div class="stop-head">
+          <div class="stop-title">新加坡國家博物館</div>
+          <div class="duration">1.5–2 小時</div>
+        </div>
+        <ul>
+          <li>了解新加坡歷史</li>
+          <li>室內吹冷氣休息</li>
+          <li>避開中午高溫時段</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-photo">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Sultan_Mosque,_Singapore_(2887233254).jpg?width=1200" alt="蘇丹回教堂與哈芝巷">
+        <div class="cap">阿拉伯區・蘇丹回教堂</div>
+      </div>
+      <div class="stop-body">
+        <div class="stop-head">
+          <div class="stop-title">阿拉伯區</div>
+          <div class="duration">1.5–2 小時</div>
+        </div>
+        <ul>
+          <li>哈芝巷（彩色壁畫、文創小店）</li>
+          <li>蘇丹回教堂</li>
+          <li>小型伴手禮採買</li>
+        </ul>
+        <div class="note"><b>安排邏輯：</b>此區購物比 F1 前的小印度更適合，動線輕鬆、離飯店近。</div>
+      </div>
+    </div>
+
+    <div class="f1">
+      <div class="stop-head">
+        <div class="stop-title">🏁 F1 排位賽</div>
+        <div class="duration">15:00 前進場</div>
+      </div>
+      <ul>
+        <li>阿拉伯區購物後，先回飯店放東西再前往賽場</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day">
+    <div class="day-head">
+      <div class="day-num">02</div>
+      <div class="day-title">
+        <div class="date">10/11（日）</div>
+        <h2>牛車水 → 綠洲酒店 → F1 正賽</h2>
+      </div>
+    </div>
+    <div class="day-route">搬宿至 KINN Habitat　→　牛車水　→　綠洲酒店　→　F1 正賽</div>
+
+    <div class="transit">🚇 搬宿至 KINN Habitat・約 15 分鐘</div>
+
+    <div class="stop">
+      <div class="stop-photo">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Buddha_Tooth_Relic_Temple_and_Museum,_Singapore.jpg?width=1200" alt="佛牙寺龍華院">
+        <div class="cap">牛車水・佛牙寺龍華院</div>
+      </div>
+      <div class="stop-body">
+        <div class="stop-head">
+          <div class="stop-title">牛車水</div>
+          <div class="duration">2–2.5 小時</div>
+        </div>
+        <ul>
+          <li>街區散步</li>
+          <li>佛牙寺</li>
+          <li>馬里安曼興都廟</li>
+          <li>麥士威熟食中心（用餐）</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-photo">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Oasia_Hotel_Downtown,_Singapore.jpg?width=1200" alt="綠洲酒店紅色綠建築">
+        <div class="cap">綠洲酒店 Oasia Hotel Downtown</div>
+      </div>
+      <div class="stop-body">
+        <div class="stop-head">
+          <div class="stop-title">綠洲酒店</div>
+          <div class="duration">30–45 分鐘</div>
+        </div>
+        <ul>
+          <li>建築攝影</li>
+          <li>拍紅色綠建築外觀（丹戎巴葛站出口旁，步行極近）</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="f1">
+      <div class="stop-head">
+        <div class="stop-title">🏁 F1 正賽</div>
+        <div class="duration">16:00 前進場</div>
+      </div>
+      <ul>
+        <li>不再安排小印度：購物後需攜帶物品、進場安檢不便，下午高溫也較耗體力</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day">
+    <div class="day-head">
+      <div class="day-num">03</div>
+      <div class="day-title">
+        <div class="date">10/12（一）</div>
+        <h2>小印度 → 交織公寓 → 濱海灣花園 → DUCK Tour → 老巴剎</h2>
+      </div>
+    </div>
+    <div class="day-route">小印度　→　交織公寓　→　濱海灣花園　→　DUCK Tour　→　老巴剎</div>
+
+    <div class="stop">
+      <div class="stop-photo">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Wikimania_2023-Singapore_today-Little_India-03302.jpg?width=1200" alt="小印度陳東齡故居">
+        <div class="cap">小印度・陳東齡故居</div>
+      </div>
+      <div class="stop-body">
+        <div class="stop-head">
+          <div class="stop-title">小印度</div>
+          <div class="duration">1.5–2 小時</div>
+        </div>
+        <ul>
+          <li>彩色建築拍攝</li>
+          <li>陳東齡故居周邊</li>
+          <li>竹腳中心</li>
+          <li>印度特色商品</li>
+        </ul>
+        <div class="note"><b>安排邏輯：</b>移到非賽事日，作為文化探索的起點，不受進場時間壓力。</div>
+      </div>
+    </div>
+
+    <div class="transit">🚕 前往交織公寓・建議搭乘 Grab</div>
+
+    <div class="stop">
+      <div class="stop-photo">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Interlace,_Singapore.jpg?width=1200" alt="交織公寓 The Interlace">
+        <div class="cap">交織公寓 The Interlace</div>
+      </div>
+      <div class="stop-body">
+        <div class="stop-head">
+          <div class="stop-title">交織公寓</div>
+          <div class="duration">30–45 分鐘</div>
+        </div>
+        <ul>
+          <li>建築攝影</li>
+          <li>空間結構觀察（世界建築獎作品）</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-photo">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Supertree_Grove,_Gardens_by_the_Bay,_Singapore_-_20120712-02.jpg?width=1200" alt="濱海灣花園超級樹叢">
+        <div class="cap">濱海灣花園・Supertree Grove</div>
+      </div>
+      <div class="stop-body">
+        <div class="stop-head">
+          <div class="stop-title">濱海灣花園</div>
+          <div class="duration">2–3 小時</div>
+        </div>
+        <ul>
+          <li>Flower Dome</li>
+          <li>Cloud Forest</li>
+          <li>Supertree Grove</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-photo">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Singapore_Marina_Bay_Sands_%26_Merlion.jpg?width=1200" alt="濱海灣魚尾獅與金沙酒店">
+        <div class="cap">DUCK Tour 途經・濱海灣夜景</div>
+      </div>
+      <div class="stop-body">
+        <div class="stop-head">
+          <div class="stop-title">DUCK Tour</div>
+          <div class="duration">約 60 分鐘</div>
+        </div>
+        <ul>
+          <li>建議 17:30–18:30 日落班</li>
+          <li>白天城市景觀、夕陽、夜景一次完成</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-photo">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Satay_Street_Lau_Pa_Sat_Singapore.jpg?width=1200" alt="老巴剎沙嗲街夜景">
+        <div class="cap">老巴剎・沙嗲街</div>
+      </div>
+      <div class="stop-body">
+        <div class="stop-head">
+          <div class="stop-title">老巴剎（晚餐）</div>
+          <div class="duration">1–1.5 小時</div>
+        </div>
+        <ul>
+          <li>沙嗲街</li>
+          <li>在地小吃</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day">
+    <div class="day-head">
+      <div class="day-num">04</div>
+      <div class="day-title">
+        <div class="date">10/13（二）</div>
+        <h2>前往樟宜機場</h2>
+      </div>
+    </div>
+    <div class="day-route">飯店　→　樟宜機場　→　12:35 班機</div>
+
+    <div class="stop" style="grid-template-columns:1fr;">
+      <div class="stop-body" style="padding-top:0;">
+        <div class="stop-head">
+          <div class="stop-title">前往機場</div>
+          <div class="duration">08:30 出發</div>
+        </div>
+        <ul>
+          <li>🚇 MRT 約 45–50 分鐘，或 🚕 Grab 約 25–30 分鐘</li>
+          <li>不安排景點，安心返程</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADJUSTMENT TABLE -->
+  <div class="table-wrap">
+    <h2 class="section-title">本次調整重點（v4 → v5）</h2>
+    <table>
+      <tr><th>項目</th><th>v4</th><th>v5</th></tr>
+      <tr><td>小印度</td><td>Day2 F1 前</td><td>Day3 非賽事日</td></tr>
+      <tr><td>阿拉伯區</td><td>Day1</td><td>Day1（保留購物）</td></tr>
+      <tr><td>F1 前安排</td><td>有文化探索</td><td>改為輕鬆準備</td></tr>
+      <tr><td>購物</td><td>分散</td><td>集中於非賽事日</td></tr>
+      <tr><td>Day3</td><td>交織公寓＋濱海灣</td><td>加入小印度，完整文化路線</td></tr>
+    </table>
+  </div>
+
+  <!-- FINAL LOGIC -->
+  <div class="table-wrap">
+    <h2 class="section-title">最終邏輯</h2>
+    <div class="logic-grid">
+      <div class="logic-card"><div class="d">Day 1</div><p>城市歷史＋阿拉伯文化＋F1</p></div>
+      <div class="logic-card"><div class="d">Day 2</div><p>牛車水＋建築拍攝＋F1 正賽</p></div>
+      <div class="logic-card"><div class="d">Day 3</div><p>文化探索＋建築攝影＋夜景體驗</p></div>
+      <div class="logic-card"><div class="d">Day 4</div><p>安心返程</p></div>
+    </div>
+  </div>
+
+  <footer>Singapore Grand Prix · 2026.10.10 – 10.13</footer>
+</div>
+
+</body>
+</html>
