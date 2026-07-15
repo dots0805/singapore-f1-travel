@@ -37,7 +37,7 @@ typography:
   hero-dates: { font: "'Geist Pixel', 'Inter', monospace", size: 18px, weight: 400, case: uppercase, letter-spacing: 0.12em }  # 日期行用像素字型
   italic-policy: "全站僅 .day-num（日期編號）使用 font-style: italic，其餘一律正體"
   scale:
-    h1-hero:   { font: "'Noto Serif TC', serif", size: "clamp(52px, 8.5vw, 104px)", weight: 900, color: 純白（無漸層無光暈）, line-height: 1.1 }  # 海報式左對齊、兩行斷行
+    h1-hero:   { font: "Montserrat 800 uppercase", size: "clamp(44px, 7.2vw, 88px)", color: 純白, style: "glitch 故障風：橘色偏移殘影＋紅色反向殘影＋水平切片錯位（3.6s 週期閃動）", line-height: 1.18 }
     hero-bigmark: { font: display italic, size: "clamp(160px, 24vw, 300px)", style: "描邊字 stroke rgba(255,255,255,.09)、透明填色", content: "SG26 背景紋理層" }
     h2-section:{ size: 32px, weight: 700, case: uppercase, color: white }
     h3-card:   { size: 22px, weight: 600, color: white, line-height: 1.35 }
