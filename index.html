@@ -454,6 +454,14 @@ td:first-child{color:var(--white);font-weight:600;}
 .ov-card:hover::after{background:linear-gradient(180deg,rgba(5,10,30,.68) 0%,rgba(5,10,30,.35) 45%,rgba(5,10,30,.22) 100%);}
 
 .logic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:8px;}
+
+/* 歷年賽況重點卡：沿用總覽卡片視覺，橫幅比例 */
+.ov-card.hist-card{aspect-ratio:16/7;cursor:default;}
+.ov-card.hist-card .ov-desc{
+  font-size:14px;color:rgba(255,255,255,.92);line-height:1.6;
+  margin-top:4px;max-width:56ch;text-shadow:0 1px 8px rgba(0,0,0,.6);
+}
+@media(max-width:680px){.ov-card.hist-card{aspect-ratio:16/10;}}
 .logic-card{
   background:rgba(13,31,92,.5);border:1px solid rgba(30,63,168,.55);
   border-left:4px solid var(--neon-orange);border-radius:12px;padding:20px;transition:.3s;
@@ -1419,29 +1427,43 @@ footer{
     </div>
 
     <div class="logic-grid" style="margin-bottom:36px;">
-      <div class="logic-card"><div class="d">2025 亮點</div><p>Russell 從桿位一路領跑完勝；McLaren 於本站提前衛冕車隊冠軍。</p></div>
-      <div class="logic-card"><div class="d">賽道特性</div><p>F1 首場夜間街道賽（2008 年起）。安全車出動率極高，高溫高濕，是體能最嚴苛的一站。</p></div>
+      <div class="ov-card hist-card">
+        <img src="Cover/img1.avif" alt="2025 亮點" loading="lazy">
+        <div class="ov-text">
+          <div class="ov-round">2025 Highlight</div>
+          <div class="ov-day">2025 亮點</div>
+          <div class="ov-desc">Russell 從桿位一路領跑完勝；McLaren 於本站提前衛冕車隊冠軍。</div>
+        </div>
+      </div>
+      <div class="ov-card hist-card">
+        <img src="Cover/img4.avif" alt="賽道特性" loading="lazy">
+        <div class="ov-text">
+          <div class="ov-round">Marina Bay</div>
+          <div class="ov-day">賽道特性</div>
+          <div class="ov-desc">F1 首場夜間街道賽（2008 年起）。安全車出動率極高，高溫高濕，是體能最嚴苛的一站。</div>
+        </div>
+      </div>
     </div>
 
     <table>
-      <tr><th>年份</th><th>冠軍車手</th><th>車隊</th></tr>
-      <tr><td>2025</td><td>George Russell</td><td>Mercedes</td></tr>
-      <tr><td>2024</td><td>Lando Norris</td><td>McLaren</td></tr>
-      <tr><td>2023</td><td>Carlos Sainz</td><td>Ferrari</td></tr>
-      <tr><td>2022</td><td>Sergio Pérez</td><td>Red Bull</td></tr>
+      <tr><th>年份</th><th>桿位車手</th><th>冠軍車手</th></tr>
+      <tr><td>2025</td><td>George Russell</td><td>George Russell（Mercedes）</td></tr>
+      <tr><td>2024</td><td>Lando Norris</td><td>Lando Norris（McLaren）</td></tr>
+      <tr><td>2023</td><td>Carlos Sainz</td><td>Carlos Sainz（Ferrari）</td></tr>
+      <tr><td>2022</td><td>Charles Leclerc</td><td>Sergio Pérez（Red Bull）</td></tr>
       <tr><td>2020–2021</td><td colspan="2">因疫情停辦</td></tr>
-      <tr><td>2019</td><td>Sebastian Vettel</td><td>Ferrari</td></tr>
-      <tr><td>2018</td><td>Lewis Hamilton</td><td>Mercedes</td></tr>
-      <tr><td>2017</td><td>Lewis Hamilton</td><td>Mercedes</td></tr>
-      <tr><td>2016</td><td>Nico Rosberg</td><td>Mercedes</td></tr>
-      <tr><td>2015</td><td>Sebastian Vettel</td><td>Ferrari</td></tr>
-      <tr><td>2014</td><td>Lewis Hamilton</td><td>Mercedes</td></tr>
-      <tr><td>2013</td><td>Sebastian Vettel</td><td>Red Bull</td></tr>
-      <tr><td>2012</td><td>Sebastian Vettel</td><td>Red Bull</td></tr>
-      <tr><td>2011</td><td>Sebastian Vettel</td><td>Red Bull</td></tr>
-      <tr><td>2010</td><td>Fernando Alonso</td><td>Ferrari</td></tr>
-      <tr><td>2009</td><td>Lewis Hamilton</td><td>McLaren</td></tr>
-      <tr><td>2008</td><td>Fernando Alonso</td><td>Renault</td></tr>
+      <tr><td>2019</td><td>Charles Leclerc</td><td>Sebastian Vettel（Ferrari）</td></tr>
+      <tr><td>2018</td><td>Lewis Hamilton</td><td>Lewis Hamilton（Mercedes）</td></tr>
+      <tr><td>2017</td><td>Sebastian Vettel</td><td>Lewis Hamilton（Mercedes）</td></tr>
+      <tr><td>2016</td><td>Nico Rosberg</td><td>Nico Rosberg（Mercedes）</td></tr>
+      <tr><td>2015</td><td>Sebastian Vettel</td><td>Sebastian Vettel（Ferrari）</td></tr>
+      <tr><td>2014</td><td>Lewis Hamilton</td><td>Lewis Hamilton（Mercedes）</td></tr>
+      <tr><td>2013</td><td>Sebastian Vettel</td><td>Sebastian Vettel（Red Bull）</td></tr>
+      <tr><td>2012</td><td>Lewis Hamilton</td><td>Sebastian Vettel（Red Bull）</td></tr>
+      <tr><td>2011</td><td>Sebastian Vettel</td><td>Sebastian Vettel（Red Bull）</td></tr>
+      <tr><td>2010</td><td>Fernando Alonso</td><td>Fernando Alonso（Ferrari）</td></tr>
+      <tr><td>2009</td><td>Lewis Hamilton</td><td>Lewis Hamilton（McLaren）</td></tr>
+      <tr><td>2008</td><td>Felipe Massa</td><td>Fernando Alonso（Renault）</td></tr>
     </table>
   </div>
 </section>
