@@ -526,10 +526,18 @@ body.history-mode .wrap .day:not(#history){display:none;}
 }
 .pd-pts small{display:block;font-size:9px;letter-spacing:.12em;margin-top:4px;}
 .pd-name{
-  background:rgba(5,10,30,.55);backdrop-filter:blur(4px);
   padding:12px;text-align:center;
   font-family:var(--font-display);font-weight:800;font-size:17px;
   letter-spacing:.08em;text-transform:uppercase;color:#fff;
+  text-shadow:0 1px 4px rgba(0,0,0,.35);
+}
+.pd-card.p1 .pd-name{background:#00E6C8;}   /* Mercedes 青 */
+.pd-card.p2 .pd-name{background:#4781F0;}   /* Red Bull 藍 */
+.pd-card.p3 .pd-name{background:#FF8000;}   /* McLaren 橘 */
+.pd-flag{
+  width:22px;height:14px;border-radius:2px;
+  display:inline-block;vertical-align:-2px;margin-right:8px;
+  box-shadow:0 1px 3px rgba(0,0,0,.35);
 }
 @media(max-width:680px){
   .podium{gap:12px;}
@@ -1408,21 +1416,21 @@ footer{
         <div class="pd-team">Red Bull</div>
         <img class="pd-driver" src="Driver/2026redbullracingmaxver01right.avif" alt="Max Verstappen" loading="lazy">
         <div class="pd-pts">18<small>PTS</small></div>
-        <div class="pd-name">🇳🇱 Verstappen</div>
+        <div class="pd-name"><svg class="pd-flag" viewBox="0 0 60 36" aria-label="荷蘭"><rect width="60" height="12" fill="#AE1C28"/><rect y="12" width="60" height="12" fill="#fff"/><rect y="24" width="60" height="12" fill="#21468B"/></svg>Verstappen</div>
       </div>
       <div class="pd-card p1">
         <div class="pd-num">1</div>
         <div class="pd-team">Mercedes</div>
         <img class="pd-driver" src="Driver/2026mercedesgeorus01right.avif" alt="George Russell" loading="lazy">
         <div class="pd-pts">25<small>PTS</small></div>
-        <div class="pd-name">🇬🇧 Russell</div>
+        <div class="pd-name"><svg class="pd-flag" viewBox="0 0 60 36" aria-label="英國"><rect width="60" height="36" fill="#012169"/><path d="M0 0 L60 36 M60 0 L0 36" stroke="#fff" stroke-width="7"/><path d="M0 0 L60 36 M60 0 L0 36" stroke="#C8102E" stroke-width="3"/><rect x="24" width="12" height="36" fill="#fff"/><rect y="12" width="60" height="12" fill="#fff"/><rect x="27" width="6" height="36" fill="#C8102E"/><rect y="15" width="60" height="6" fill="#C8102E"/></svg>Russell</div>
       </div>
       <div class="pd-card p3">
         <div class="pd-num">3</div>
         <div class="pd-team">McLaren</div>
         <img class="pd-driver" src="Driver/2026mclarenlannor01right.avif" alt="Lando Norris" loading="lazy">
         <div class="pd-pts">15<small>PTS</small></div>
-        <div class="pd-name">🇬🇧 Norris</div>
+        <div class="pd-name"><svg class="pd-flag" viewBox="0 0 60 36" aria-label="英國"><rect width="60" height="36" fill="#012169"/><path d="M0 0 L60 36 M60 0 L0 36" stroke="#fff" stroke-width="7"/><path d="M0 0 L60 36 M60 0 L0 36" stroke="#C8102E" stroke-width="3"/><rect x="24" width="12" height="36" fill="#fff"/><rect y="12" width="60" height="12" fill="#fff"/><rect x="27" width="6" height="36" fill="#C8102E"/><rect y="15" width="60" height="6" fill="#C8102E"/></svg>Norris</div>
       </div>
     </div>
 
